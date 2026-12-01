@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-lit-watch-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-lit-watch-hero-zh-light.webp" width="100%" alt="dsh-lit-watch 配图：同一个 Crossref 检索连续跑三次——第 1 次返回 2 条新 DOI，已见库让第 2 次返回 0 条，第 3 次只返回 1 条；右侧是推进后的时间窗口，下方是 Markdown 摘要与 SARIF">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-zh-light.webp" width="100%" alt="dsh-lit-watch 配图：同一个 Crossref 检索连续跑三次——第 1 次返回 2 条新 DOI，已见库让第 2 次返回 0 条，第 3 次只返回 1 条；右侧是推进后的时间窗口，下方是 Markdown 摘要与 SARIF">
 </picture>
 
 # dsh-lit-watch
@@ -27,8 +27,8 @@
 - **`lit_watch_report`** — Markdown 摘要（每个监视项一张表）+ 针对新增条目的 SARIF 2.1.0 提示。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-lit-watch-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-lit-watch-flow-v5-light.svg" width="100%" alt="dsh-lit-watch 结构图：保存的 Crossref 检索加 since 窗口拼成一个 api.crossref.org/works URL，新 DOI 与本地已见库做差异比较，运行连同实际 URL 追加进 runs.jsonl，最后渲染 Markdown 摘要与 SARIF；失败按监视项报告且不推进窗口">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-flow-v5-light.svg" width="100%" alt="dsh-lit-watch 结构图：保存的 Crossref 检索加 since 窗口拼成一个 api.crossref.org/works URL，新 DOI 与本地已见库做差异比较，运行连同实际 URL 追加进 runs.jsonl，最后渲染 Markdown 摘要与 SARIF；失败按监视项报告且不推进窗口">
 </picture>
 
 *结构：查询 → 差异 → 记录；`runs[]` 与摘要 + SARIF 是两条输出，已见库是重复运行只返回真正新增条目的关键。图内只有工具名与字段名，五语共用同一张结构图。*
@@ -108,7 +108,7 @@ dsh --profile <name> --dump-config | grep dsh-lit-watch
 
 ## 评测
 
-![dsh-lit-watch：仓库自身构建与测试门禁的真实运行——TypeScript 构建、5 个测试文件、包面校验，全部离线](docs/assets/dsh-lit-watch-demo.gif)
+![dsh-lit-watch：仓库自身构建与测试门禁的真实运行——TypeScript 构建、5 个测试文件、包面校验，全部离线](https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-demo.gif)
 
 *动图是仓库自身 `pnpm run build` → `pnpm test` → `pnpm run verify:package` 的真实 stdout（离线 fixture、不联网；2026-11-21 复跑）。测试套件共 5 个文件、31 个测试，全部通过。*
 

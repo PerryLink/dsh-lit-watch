@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-lit-watch-hero-en-dark.webp">
-  <img src="docs/assets/dsh-lit-watch-hero-en-light.webp" width="100%" alt="dsh-lit-watch: three runs over the same saved Crossref watch — run 1 returns 2 new DOIs, run 2 returns 0 after the seen store, run 3 returns 1 — with the advanced time window on the right and the Markdown digest plus SARIF below">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-en-light.webp" width="100%" alt="dsh-lit-watch: three runs over the same saved Crossref watch — run 1 returns 2 new DOIs, run 2 returns 0 after the seen store, run 3 returns 1 — with the advanced time window on the right and the Markdown digest plus SARIF below">
 </picture>
 
 # dsh-lit-watch
@@ -29,8 +29,8 @@
 - **`lit_watch_report`** — Markdown digest (one table per watch) + SARIF 2.1.0 notes for new items.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-lit-watch-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-lit-watch-flow-v5-light.svg" width="100%" alt="dsh-lit-watch structure: a saved Crossref query plus a since window becomes one api.crossref.org/works URL, new DOIs are diffed against the local seen store, the run is appended to runs.jsonl with the exact URL, and a Markdown digest plus SARIF are rendered; a failed run is reported per watch and does not advance the window">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-flow-v5-light.svg" width="100%" alt="dsh-lit-watch structure: a saved Crossref query plus a since window becomes one api.crossref.org/works URL, new DOIs are diffed against the local seen store, the run is appended to runs.jsonl with the exact URL, and a Markdown digest plus SARIF are rendered; a failed run is reported per watch and does not advance the window">
 </picture>
 
 *Structure: query → diff → record; `runs[]` and the digest + SARIF are the two outputs, and the seen store is what makes a repeat run return only genuinely new items. The token labels inside the diagram are the real tool and field names, so the same picture serves all five languages.*
@@ -110,7 +110,7 @@ dsh --profile <name> --dump-config | grep dsh-lit-watch
 
 ## Evaluation
 
-![dsh-lit-watch: a real run of the repository gates — the TypeScript build, the 5-file test suite and the package-surface check, all offline](docs/assets/dsh-lit-watch-demo.gif)
+![dsh-lit-watch: a real run of the repository gates — the TypeScript build, the 5-file test suite and the package-surface check, all offline](https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-demo.gif)
 
 *Animated: real stdout of the repository's own `pnpm run build` → `pnpm test` → `pnpm run verify:package` (offline fixtures, no network; re-run 2026-11-21). The suite passes 31 tests across 5 files.*
 

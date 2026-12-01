@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-lit-watch-hero-en-dark.webp">
-  <img src="docs/assets/dsh-lit-watch-hero-en-light.webp" width="100%" alt="dsh-lit-watch: उसी सहेजे गए Crossref watch पर तीन रन — रन 1 में 2 नए DOI, seen स्टोर के बाद रन 2 में 0, रन 3 में 1 — दाईं ओर आगे बढ़ी हुई समय विंडो और नीचे Markdown सारांश तथा SARIF">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-en-light.webp" width="100%" alt="dsh-lit-watch: उसी सहेजे गए Crossref watch पर तीन रन — रन 1 में 2 नए DOI, seen स्टोर के बाद रन 2 में 0, रन 3 में 1 — दाईं ओर आगे बढ़ी हुई समय विंडो और नीचे Markdown सारांश तथा SARIF">
 </picture>
 
 # dsh-lit-watch
@@ -27,8 +27,8 @@
 - **`lit_watch_report`** — Markdown सारांश (प्रति watch एक तालिका) + नए आइटम के लिए SARIF 2.1.0 नोट्स।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-lit-watch-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-lit-watch-flow-v5-light.svg" width="100%" alt="dsh-lit-watch संरचना: एक सहेजी गई Crossref क्वेरी और एक since विंडो मिलकर एक api.crossref.org/works URL बनाते हैं, नए DOI स्थानीय seen स्टोर से तुलना होते हैं, रन सटीक URL के साथ runs.jsonl में जुड़ता है, और Markdown सारांश तथा SARIF रेंडर होते हैं; विफल रन प्रति watch रिपोर्ट होता है और विंडो आगे नहीं बढ़ाता">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-flow-v5-light.svg" width="100%" alt="dsh-lit-watch संरचना: एक सहेजी गई Crossref क्वेरी और एक since विंडो मिलकर एक api.crossref.org/works URL बनाते हैं, नए DOI स्थानीय seen स्टोर से तुलना होते हैं, रन सटीक URL के साथ runs.jsonl में जुड़ता है, और Markdown सारांश तथा SARIF रेंडर होते हैं; विफल रन प्रति watch रिपोर्ट होता है और विंडो आगे नहीं बढ़ाता">
 </picture>
 
 *संरचना: क्वेरी → अंतर → रिकॉर्ड; `runs[]` और सारांश + SARIF दो आउटपुट हैं, और seen स्टोर ही वह चीज़ है जो दोहराए गए रन को केवल वास्तव में नए आइटम लौटाने देती है। डायग्राम के अंदर टोकन लेबल असली टूल और फ़ील्ड के नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
@@ -108,7 +108,7 @@ dsh --profile <name> --dump-config | grep dsh-lit-watch
 
 ## मूल्यांकन
 
-![dsh-lit-watch: रिपॉज़िटरी के गेटों का एक वास्तविक रन — TypeScript बिल्ड, 5 फ़ाइलों की टेस्ट सूट और पैकेज-सतह जाँच, सब ऑफ़लाइन](docs/assets/dsh-lit-watch-demo.gif)
+![dsh-lit-watch: रिपॉज़िटरी के गेटों का एक वास्तविक रन — TypeScript बिल्ड, 5 फ़ाइलों की टेस्ट सूट और पैकेज-सतह जाँच, सब ऑफ़लाइन](https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-demo.gif)
 
 *एनिमेटेड: रिपॉज़िटरी के अपने `pnpm run build` → `pnpm test` → `pnpm run verify:package` का वास्तविक stdout (ऑफ़लाइन fixture, कोई नेटवर्क नहीं; 2026-11-21 को पुनः चलाया गया)। सूट 5 फ़ाइलों में 31 परीक्षण पास करता है।*
 

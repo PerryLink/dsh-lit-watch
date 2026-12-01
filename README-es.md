@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-lit-watch-hero-en-dark.webp">
-  <img src="docs/assets/dsh-lit-watch-hero-en-light.webp" width="100%" alt="dsh-lit-watch: tres ejecuciones sobre el mismo watch de Crossref — la ejecución 1 devuelve 2 DOI nuevos, la 2 devuelve 0 tras el almacén de vistos, la 3 devuelve 1 — con la ventana temporal avanzada a la derecha y el resumen Markdown más SARIF debajo">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-en-light.webp" width="100%" alt="dsh-lit-watch: tres ejecuciones sobre el mismo watch de Crossref — la ejecución 1 devuelve 2 DOI nuevos, la 2 devuelve 0 tras el almacén de vistos, la 3 devuelve 1 — con la ventana temporal avanzada a la derecha y el resumen Markdown más SARIF debajo">
 </picture>
 
 # dsh-lit-watch
@@ -27,8 +27,8 @@
 - **`lit_watch_report`** — resumen Markdown (una tabla por watch) + notas SARIF 2.1.0 para los elementos nuevos.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-lit-watch-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-lit-watch-flow-v5-light.svg" width="100%" alt="dsh-lit-watch estructura: una consulta de Crossref guardada más una ventana since se convierte en una única URL api.crossref.org/works, los DOI nuevos se comparan con el almacén local de vistos, la ejecución se anexa a runs.jsonl con la URL exacta, y se renderizan un resumen Markdown y SARIF; una ejecución fallida se informa por watch y no avanza la ventana">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-flow-v5-light.svg" width="100%" alt="dsh-lit-watch estructura: una consulta de Crossref guardada más una ventana since se convierte en una única URL api.crossref.org/works, los DOI nuevos se comparan con el almacén local de vistos, la ejecución se anexa a runs.jsonl con la URL exacta, y se renderizan un resumen Markdown y SARIF; una ejecución fallida se informa por watch y no avanza la ventana">
 </picture>
 
 *Estructura: consulta → diferencia → registro; `runs[]` y el resumen + SARIF son las dos salidas, y el almacén de vistos es lo que hace que una ejecución repetida devuelva solo elementos realmente nuevos. Las etiquetas de token dentro del diagrama son los nombres reales de herramientas y campos, así que la misma imagen sirve para los cinco idiomas.*
@@ -108,7 +108,7 @@ dsh --profile <name> --dump-config | grep dsh-lit-watch
 
 ## Evaluación
 
-![dsh-lit-watch: una ejecución real de las puertas del repositorio — la compilación TypeScript, la suite de 5 archivos y la comprobación de la superficie del paquete, todo sin conexión](docs/assets/dsh-lit-watch-demo.gif)
+![dsh-lit-watch: una ejecución real de las puertas del repositorio — la compilación TypeScript, la suite de 5 archivos y la comprobación de la superficie del paquete, todo sin conexión](https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-demo.gif)
 
 *Animado: stdout real de `pnpm run build` → `pnpm test` → `pnpm run verify:package` del propio repositorio (fixtures sin conexión, sin red; reejecutado el 2026-11-21). La suite pasa 31 pruebas en 5 archivos.*
 
