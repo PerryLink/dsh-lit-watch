@@ -1,0 +1,62 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-lit-watch",
+  "storyboard": [
+    "$ pnpm run check"
+  ],
+  "commands": [
+    "pnpm run check"
+  ],
+  "renderer": "fixtures-v/scripts/gen-dsh-lit-watch.mjs + fixtures-v/scripts/capture-real-v4.mjs",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-lit-watch-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:00:22.112Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-dsh-lit-watch-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-v/toolview-dsh-lit-watch-20261213/session.v4.jsonl",
+      "session_fixture_sha256": "8c5fc9aad226d9200faa16a1b5626ec21d54ddf60f550129cf395ca16c3fa3e7",
+      "tool": "lit_watch_report",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-v/fixtures/spec-dsh-lit-watch.json",
+      "input_constructed": true,
+      "input_construction": "no samples/quickstart in this repo: the watch name/query/filter/since/rows are a user input written for this capture; the run is a genuine live Crossref (api.crossref.org/works) query from a temp state root, and the outputs are the tools’ genuine render() text.",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-v/scripts/capture-real-v4.mjs <token-url-file> toolview-dsh-lit-watch-20261213 lit_watch_report docs/assets/dsh-lit-watch-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"lit_watch_report\"]",
+        "card_state_ok": "[data-tool=\"lit_watch_report\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"lit_watch_report\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 3 real tool calls (lit_watch_add → lit_watch_run → lit_watch_report); the capture expands the third, [data-tool=\"lit_watch_report\"]",
+        "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+        "card innerText contains \"lit_watch_report\" and the digest header \"# Literature watch\"",
+        "card innerText shows \"**Watches run:** 1 · **new items:** 5\" and the watch section \"## rag-citation-attribution\"",
+        "card innerText shows the real query line: retrieval-augmented generation citation attribution · new: 5 · total matches: 9115 · seen: 5, and the DOI table header",
+        "the same fixture session contains the real outputs \"lit_watch_add: ... → retrieval-augmented generation citation attribution\" and \"lit_watch_run: 1 watch(es), 5 new item(s)\"",
+        "the run was a live api.crossref.org query from a temporary state root (2026-12-13); the digest is the real render text",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "6d67c13db755465ec8f33ce0fe172d353750f6eb42f7d0769171b4ebdff01116",
+      "image_bytes": 98059,
+      "alt": "dsh-lit-watch real tool-result card: the lit_watch_report call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the lit_watch_report tool result from a fixture session built with the plugin's real outputs — a watch named rag-citation-attribution (Crossref bibliographic query, journal articles, since 2026-11-01) was saved, really run against api.crossref.org (5 new DOIs out of 9115 matches, 5 recorded in the local seen store), and then rendered as a Markdown digest with the DOI/title/year/venue table plus SARIF. The watch definition is a constructed user input (the repo ships no samples/quickstart); the run, the diff and the rendered digest are real. Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-lit-watch-tool-card-2026-12-13.png"
+}

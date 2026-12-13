@@ -6,6 +6,12 @@
 
 - Docs: the five READMEs now carry the current-version line. It read `当前版本 0.1.9` in the English README and was missing from the Chinese, Spanish, Portuguese and Hindi ones; all five now state `0.1.11`, matching `package.json`, and the Chinese line lives only in `README-zh.md`.
 
+## [0.1.12] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-lit-watch-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `lit_watch_report` output: a watch named `rag-citation-attribution` (Crossref bibliographic query, journal articles, since 2026-11-01) was saved, really run against api.crossref.org from a temporary state root (5 new DOIs out of 9115 matches, 5 recorded in the local seen store), and rendered as a Markdown digest with a DOI/title/year/venue table plus SARIF. The watch definition is the constructed input (this repo ships no samples/quickstart); the run and the digest are real. `capture.json` and `screenshots.json` (both new) record the capture as `real: true` with the session fixture, generation command, selectors, assertions, sha256 and the `input_constructed` basis. README version lines synced to 0.1.12. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.1.11] - 2026-12-13
 
 ### Fixed

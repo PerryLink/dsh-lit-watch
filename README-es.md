@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-en-light.webp" width="100%" alt="dsh-lit-watch: tres ejecuciones sobre el mismo watch de Crossref — la ejecución 1 devuelve 2 DOI nuevos, la 2 devuelve 0 tras el almacén de vistos, la 3 devuelve 1 — con la ventana temporal avanzada a la derecha y el resumen Markdown más SARIF debajo">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-lit-watch: la llamada lit_watch_report expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): la interfaz web renderiza el resultado de <code>lit_watch_report</code> — un resumen Markdown de una ejecución real de Crossref: consulta <code>retrieval-augmented generation citation attribution</code>, 5 DOI nuevos de 9115 coincidencias, 5 ya vistos. La ejecución consultó realmente api.crossref.org desde un directorio de estado temporal; la sesión es un fixture v4 validado por el host y construido con la salida real, no un mockup.</sub>
 
 # dsh-lit-watch
 
-Versión actual `0.1.11`.
+Versión actual `0.1.12`.
 
 **Qué hay de nuevo en esta búsqueda desde la última vez — y solo eso.**
 
@@ -117,6 +116,8 @@ dsh --profile <name> --dump-config | grep dsh-lit-watch
 **31 pruebas**: construcción de URL (consulta, filtro combinado, mailto), validación de fechas y nombres incluidas fechas de calendario imposibles, análisis de elementos (DOI/título obligatorios, año/revista/autores) y rechazo de respuestas malformadas, diff insensible a mayúsculas y minúsculas, deduplicación en tiempo de ejecución a lo largo de tres ejecuciones (2 → 0 → 1 nuevos) con avance de ventana, aciertos de caché por URL exacta, `fresh` que omite la caché y rechazo de cachear un cuerpo malformado, aislamiento local de fallos de red sin avance de ventana, reemplazo/desconocido/límites de watch, rechazo de almacén corrupto, resumen + historial, límites HTTP (lista de permitidos, revalidación de redirecciones salto a salto, tope de redirecciones, rechazo de no 2xx, reintento 429, timeout, limitación de tasa), esquemas de herramientas, add→run→report de extremo a extremo, ramas de fallo, contrato de plugin, contrato de paquete.
 
 No se declara ningún benchmark: el valor es la corrección de la diferencia contra un almacén de vistos fijo, que las pruebas fijan; no hay un corpus etiquetado de relevancia.
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, <code>docs/assets/dsh-lit-watch-tool-card-2026-12-13.png</code>: la sesión fixture se construye a partir de la salida real de la herramienta con <code>make-session.mjs</code>, se valida con el lector v4 del host, la renderiza la interfaz web de DSH <code>dsh-v0.3.0-rc.1</code> en un <code>DSH_HOME</code> aislado y se captura con Playwright a 1440×900 (2026-12-13; tubería de captura: <a href="https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md"><code>00-live/fleet-2026-12-13/assets/toolview-capture/README.md</code></a>). La base de la entrada construida queda registrada en <code>capture.json</code> en <code>input_constructed</code>/<code>input_construction</code>; los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en <code>docs/assets/</code> para enlaces externos.
 
 ## Limitaciones conocidas (v0.1)
 

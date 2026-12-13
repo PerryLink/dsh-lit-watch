@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-zh-light.webp" width="100%" alt="dsh-lit-watch 配图：同一个 Crossref 检索连续跑三次——第 1 次返回 2 条新 DOI，已见库让第 2 次返回 0 条，第 3 次只返回 1 条；右侧是推进后的时间窗口，下方是 Markdown 摘要与 SARIF">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-tool-card-2026-12-13.png" width="100%" alt="dsh-lit-watch 真实工具结果卡片：DeepSeek Harness Web UI 中 lit_watch_report 工具调用展开后的输入参数与真实输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>lit_watch_report</code> 工具结果的真实渲染——对一次真实 Crossref 检索的 Markdown 摘要：查询 <code>retrieval-augmented generation citation attribution</code>，9115 条命中中 5 条新 DOI、已见 5 条。该次运行真的从临时状态目录查询了 api.crossref.org；会话由工具真实输出构造成宿主校验通过的 v4 fixture，非示意图。</sub>
 
 # dsh-lit-watch
 
-当前版本 `0.1.11`。
+当前版本 `0.1.12`。
 
 **这次检索相比上次新增了什么——而且只报新增。**
 
@@ -119,6 +118,8 @@ dsh --profile <name> --dump-config | grep dsh-lit-watch
 **31 个测试**：URL 构造（查询、组合过滤、mailto）、日期/名称校验（含不存在的日历日期）、条目解析（DOI/标题必填，年份/期刊/作者）与畸形响应拒绝、大小写不敏感的差异比较、运行时三次运行的去重（2 → 0 → 1 条新增）及窗口推进、精确 URL 缓存命中、`fresh` 绕过与拒绝缓存畸形响应体、本地网络故障隔离（窗口不推进）、监视项替换/未知/上限、损坏存储拒绝、摘要 + 历史、HTTP 边界（白名单、逐跳重定向复验、重定向上限、非 2xx 拒绝、429 重试、超时、限速）、工具 schema、add→run→report 端到端、失败分支、插件契约、包契约。
 
 不宣称任何基准成绩：其价值在于对固定已见库做差异比较的正确性，测试已经把这一点固定下来；没有人工标注的相关性语料。
+
+README 的 hero 已换成**真实工具结果截图** <code>docs/assets/dsh-lit-watch-tool-card-2026-12-13.png</code>：会话 fixture 由工具的真实输出经 <code>make-session.mjs</code> 构造并通过宿主 v4 读取器校验，再由隔离 <code>DSH_HOME</code> 中的 DSH <code>dsh-v0.3.0-rc.1</code> Web UI 渲染、Playwright 以 1440×900 截图（2026-12-13；采集管线见 <a href="https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md"><code>00-live/fleet-2026-12-13/assets/toolview-capture/README.md</code></a>）。输入构造依据记录在 <code>capture.json</code> 的 <code>input_constructed</code>/<code>input_construction</code> 字段；旧的可视素材（原 hero、结构图、演示 GIF）保留在 <code>docs/assets/</code> 供外链使用。
 
 ## 已知限制（v0.1）
 

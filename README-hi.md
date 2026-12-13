@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-en-light.webp" width="100%" alt="dsh-lit-watch: उसी सहेजे गए Crossref watch पर तीन रन — रन 1 में 2 नए DOI, seen स्टोर के बाद रन 2 में 0, रन 3 में 1 — दाईं ओर आगे बढ़ी हुई समय विंडो और नीचे Markdown सारांश तथा SARIF">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-tool-card-2026-12-13.png" width="100%" alt="dsh-lit-watch का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में lit_watch_report कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): Web UI <code>lit_watch_report</code> का परिणाम रेंडर करता है — एक वास्तविक Crossref रन पर Markdown सारांश: क्वेरी <code>retrieval-augmented generation citation attribution</code>, 9115 मिलानों में से 5 नए DOI, 5 पहले देखे गए। रन ने अस्थायी स्टेट रूट से api.crossref.org को वास्तव में क्वेरी किया; सत्र टूल के वास्तविक आउटपुट से बना होस्ट-सत्यापित v4 fixture है, कोई mockup नहीं।</sub>
 
 # dsh-lit-watch
 
-वर्तमान संस्करण `0.1.11`।
+वर्तमान संस्करण `0.1.12`।
 
 **इस खोज में पिछली बार से नया क्या है — और केवल वही।**
 
@@ -119,6 +118,8 @@ dsh --profile <name> --dump-config | grep dsh-lit-watch
 **31 परीक्षण**: URL निर्माण (क्वेरी, संयुक्त फ़िल्टर, mailto), तिथि/नाम सत्यापन जिसमें असंभव कैलेंडर तिथियाँ भी शामिल हैं, आइटम पार्सिंग (DOI/शीर्षक आवश्यक, वर्ष/पत्रिका/लेखक) और विकृत रिस्पॉन्स की अस्वीकृति, केस-असंवेदनशील अंतर, तीन रनों में रनटाइम डीडुप (2 → 0 → 1 नए) विंडो उन्नयन के साथ, सटीक-URL कैश हिट, `fresh` बायपास और विकृत बॉडी को कैश करने से इनकार, विंडो उन्नयन के बिना स्थानीय नेटवर्क-विफलता अलगाव, watch प्रतिस्थापन/अज्ञात/सीमाएँ, भ्रष्ट स्टोर की अस्वीकृति, सारांश + इतिहास, HTTP सीमाएँ (अनुमति सूची, प्रति-हॉप रीडायरेक्ट पुनः सत्यापन, रीडायरेक्ट सीमा, गैर-2xx अस्वीकृति, 429 पुनः प्रयास, timeout, थ्रॉटल), टूल स्कीमा, add→run→report एंड-टू-एंड, विफलता शाखाएँ, प्लगइन अनुबंध, पैकेज अनुबंध।
 
 कोई बेंचमार्क का दावा नहीं: मूल्य एक निश्चित seen स्टोर के विरुद्ध अंतर की शुद्धता है, जिसे परीक्षण पिन करते हैं; कोई लेबल किया गया प्रासंगिकता कॉर्पस नहीं है।
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, <code>docs/assets/dsh-lit-watch-tool-card-2026-12-13.png</code>: सत्र fixture टूल के वास्तविक आउटपुट से <code>make-session.mjs</code> द्वारा बनाया गया, होस्ट के v4 रीडर से सत्यापित, अलग <code>DSH_HOME</code> में DSH <code>dsh-v0.3.0-rc.1</code> Web UI द्वारा रेंडर और Playwright से 1440×900 पर कैप्चर किया गया (2026-12-13; कैप्चर पाइपलाइन: <a href="https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md"><code>00-live/fleet-2026-12-13/assets/toolview-capture/README.md</code></a>)। निर्मित इनपुट का आधार <code>capture.json</code> के <code>input_constructed</code>/<code>input_construction</code> फ़ील्ड में दर्ज है; पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए <code>docs/assets/</code> में बने रहते हैं।
 
 ## ज्ञात सीमाएँ (v0.1)
 

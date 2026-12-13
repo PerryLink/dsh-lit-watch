@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-hero-en-light.webp" width="100%" alt="dsh-lit-watch: three runs over the same saved Crossref watch — run 1 returns 2 new DOIs, run 2 returns 0 after the seen store, run 3 returns 1 — with the advanced time window on the right and the Markdown digest plus SARIF below">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-tool-card-2026-12-13.png" width="100%" alt="dsh-lit-watch real tool-result card: the lit_watch_report call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering the <code>lit_watch_report</code> tool result — a Markdown digest over a live Crossref run: query <code>retrieval-augmented generation citation attribution</code>, 5 new DOIs out of 9115 matches, 5 seen. The run genuinely queried api.crossref.org from a temporary state root; the session is a host-validated v4 fixture built from the tools' real output, not a mockup.</sub>
 
 # dsh-lit-watch
 
-Current version `0.1.11`.
+Current version `0.1.12`.
 
 **What is new in this search since last time — and only that.**
 
@@ -119,6 +118,8 @@ dsh --profile <name> --dump-config | grep dsh-lit-watch
 **31 tests**: URL construction (query, combined filter, mailto), date/name validation including impossible calendar days, item parsing (DOI/title required, year/venue/authors) and malformed-response rejection, case-insensitive diff, runtime dedupe across three runs (2 → 0 → 1 new) with window advancement, exact-URL cache hits, `fresh` bypass and refusing to cache a malformed body, local network-failure isolation with no window advance, watch replace/unknown/limits, corrupt-store refusal, digest + history, HTTP bounds (allowlist, per-hop redirect re-validation, redirect cap, non-2xx rejection, 429 retry, timeout, throttle), tool schemas, add→run→report end to end, failure branches, plugin contract, package contract.
 
 No benchmark is claimed: the value is diff correctness against a fixed seen store, which the tests pin down; there is no labelled relevance corpus.
+
+The README hero is now a **real tool-result-card screenshot**, <code>docs/assets/dsh-lit-watch-tool-card-2026-12-13.png</code>: the session fixture is built from the tool's genuine output by <code>make-session.mjs</code>, validated with the shipped v4 reader, rendered by the DSH <code>dsh-v0.3.0-rc.1</code> Web UI in an isolated <code>DSH_HOME</code>, and captured with Playwright at 1440×900 (2026-12-13; capture pipeline: <a href="https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md"><code>00-live/fleet-2026-12-13/assets/toolview-capture/README.md</code></a>). The constructed-input basis is recorded in <code>capture.json</code> under <code>input_constructed</code>/<code>input_construction</code>; the generated older hero, flow and demo images stay in <code>docs/assets/</code> for external links.
 
 ## Known limitations (v0.1)
 
