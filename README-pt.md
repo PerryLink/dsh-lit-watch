@@ -7,6 +7,8 @@
 
 # dsh-lit-watch
 
+Versão atual `0.1.11`.
+
 **O que há de novo nesta busca desde a última vez — e apenas isso.**
 
 *Consultas bibliográficas do Crossref salvas com janelas de tempo, um armazenamento de DOI vistos para que execuções repetidas devolvam apenas itens realmente novos, e um resumo Markdown + SARIF.*

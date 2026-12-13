@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: the five READMEs now carry the current-version line. It read `当前版本 0.1.9` in the English README and was missing from the Chinese, Spanish, Portuguese and Hindi ones; all five now state `0.1.11`, matching `package.json`, and the Chinese line lives only in `README-zh.md`.
+
 ## [0.1.11] - 2026-12-13
 
 ### Fixed

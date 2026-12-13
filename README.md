@@ -7,7 +7,7 @@
 
 # dsh-lit-watch
 
-当前版本 `0.1.9`。
+Current version `0.1.11`.
 
 **What is new in this search since last time — and only that.**
 
