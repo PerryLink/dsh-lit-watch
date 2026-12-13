@@ -7,7 +7,7 @@
 
 # dsh-lit-watch
 
-当前版本 `0.1.8`。
+当前版本 `0.1.9`。
 
 **What is new in this search since last time — and only that.**
 
@@ -111,6 +111,8 @@ dsh --profile <name> --dump-config | grep dsh-lit-watch
 ## Evaluation
 
 ![dsh-lit-watch: a real run of the repository gates — the TypeScript build, the 5-file test suite and the package-surface check, all offline](https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: real stdout of the repository's own `pnpm run build` → `pnpm test` → `pnpm run verify:package` (offline fixtures, no network; re-run 2026-11-21). The suite passes 31 tests across 5 files.*
 

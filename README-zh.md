@@ -110,6 +110,8 @@ dsh --profile <name> --dump-config | grep dsh-lit-watch
 
 ![dsh-lit-watch：仓库自身构建与测试门禁的真实运行——TypeScript 构建、5 个测试文件、包面校验，全部离线](https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-demo.gif)
 
+*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+
 *动图是仓库自身 `pnpm run build` → `pnpm test` → `pnpm run verify:package` 的真实 stdout（离线 fixture、不联网；2026-11-21 复跑）。测试套件共 5 个文件、31 个测试，全部通过。*
 
 **31 个测试**：URL 构造（查询、组合过滤、mailto）、日期/名称校验（含不存在的日历日期）、条目解析（DOI/标题必填，年份/期刊/作者）与畸形响应拒绝、大小写不敏感的差异比较、运行时三次运行的去重（2 → 0 → 1 条新增）及窗口推进、精确 URL 缓存命中、`fresh` 绕过与拒绝缓存畸形响应体、本地网络故障隔离（窗口不推进）、监视项替换/未知/上限、损坏存储拒绝、摘要 + 历史、HTTP 边界（白名单、逐跳重定向复验、重定向上限、非 2xx 拒绝、429 重试、超时、限速）、工具 schema、add→run→report 端到端、失败分支、插件契约、包契约。

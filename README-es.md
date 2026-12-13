@@ -108,7 +108,7 @@ dsh --profile <name> --dump-config | grep dsh-lit-watch
 
 ## Evaluación
 
-![dsh-lit-watch: una ejecución real de las puertas del repositorio — la compilación TypeScript, la suite de 5 archivos y la comprobación de la superficie del paquete, todo sin conexión](https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-demo.gif)
+![dsh-lit-watch: una mockup ilustrativo (salida real renderizada) de las puertas del repositorio — la compilación TypeScript, la suite de 5 archivos y la comprobación de la superficie del paquete, todo sin conexión](https://raw.githubusercontent.com/PerryLink/dsh-lit-watch/main/docs/assets/dsh-lit-watch-demo.gif)
 
 *Animado: stdout real de `pnpm run build` → `pnpm test` → `pnpm run verify:package` del propio repositorio (fixtures sin conexión, sin red; reejecutado el 2026-11-21). La suite pasa 31 pruebas en 5 archivos.*
 
