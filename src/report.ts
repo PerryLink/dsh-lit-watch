@@ -10,6 +10,26 @@ function cell(value: string): string {
   return value.replace(/\|/gu, '\\|').replace(/\n+/gu, ' ').trim()
 }
 
+/** Wrap arbitrary inline text in a code span, choosing a safe backtick fence. */
+function codeSpan(value: string): string {
+  const clean = value.replace(/\r?\n/gu, ' ')
+  const longest = Math.max(0, ...[...clean.matchAll(/`+/gu)].map(match => match[0].length))
+  const fence = '`'.repeat(longest + 1)
+  const pad = clean.startsWith('`') || clean.endsWith('`') ? ' ' : ''
+  return `${fence}${pad}${clean}${pad}${fence}`
+}
+
+/** Escape link label brackets. */
+function linkLabel(value: string): string {
+  return value.replace(/\\/gu, '\\\\').replace(/\[/gu, '\\[').replace(/\]/gu, '\\]')
+}
+
+/** Build a DOI URL safe for a parenthesized Markdown link destination. */
+function doiUrl(doi: string): string {
+  const encoded = encodeURI(doi).replace(/[()<>#]/gu, character => `%${character.charCodeAt(0).toString(16).toUpperCase()}`)
+  return `https://doi.org/${encoded}`
+}
+
 /**
  * Render runs as a Markdown digest.
  * @param runs - the runs.
@@ -28,7 +48,7 @@ export function renderDigest(runs: readonly WatchRun[]): string {
       lines.push('')
       continue
     }
-    lines.push(`Query: \`${run.query}\` · new: **${run.newCount}** · total matches: ${run.totalResults ?? 'unknown'} · seen: ${run.seenTotal}`)
+    lines.push(`Query: ${codeSpan(run.query)} · new: **${run.newCount}** · total matches: ${run.totalResults ?? 'unknown'} · seen: ${run.seenTotal}`)
     lines.push('')
     if (run.newItems.length === 0) {
       lines.push('No new items since the previous run.')
@@ -38,7 +58,7 @@ export function renderDigest(runs: readonly WatchRun[]): string {
     lines.push('| DOI | Title | Year | Venue |')
     lines.push('|---|---|---:|---|')
     for (const item of run.newItems) {
-      lines.push(`| [${item.doi}](https://doi.org/${item.doi}) | ${cell(item.title)} | ${item.year ?? ''} | ${cell(item.venue ?? '')} |`)
+      lines.push(`| [${linkLabel(item.doi)}](${doiUrl(item.doi)}) | ${cell(item.title)} | ${item.year ?? ''} | ${cell(item.venue ?? '')} |`)
     }
     lines.push('')
   }

@@ -17,6 +17,8 @@ import { renderDigest, renderSarif } from './report.ts'
 import { assertDate, assertName, buildWatchUrl, parseItems, unseenItems, type SeenStore, type Watch, type WatchRun } from './watch.ts'
 import { VERSION } from './version.ts'
 
+const stateQueues = new Map<string, Promise<void>>()
+
 /** Stable tool-level error codes. Network errors are per-watch run errors. */
 export type LitErrorCode = 'INVALID_INPUT' | 'WATCH_UNKNOWN' | 'WATCH_EXISTS' | 'LIMIT' | 'STORE_ERROR'
 
@@ -82,6 +84,14 @@ export class LitWatchRuntime {
     }
   }
 
+  /** Serialize state mutations per root so concurrent add/run calls never clobber each other. */
+  async #withStateLock<T>(body: () => Promise<T>): Promise<T> {
+    const previous = stateQueues.get(this.config.root) ?? Promise.resolve()
+    const run = previous.catch(() => undefined).then(body)
+    stateQueues.set(this.config.root, run.then(() => undefined, () => undefined))
+    return run
+  }
+
   /** Read watches. */
   async watches(): Promise<Watch[]> {
     try {
@@ -114,6 +124,10 @@ export class LitWatchRuntime {
    * @returns the stored watch.
    */
   async add(request: { name?: string; query?: string; filter?: string; since?: string; rows?: number; replace?: boolean }): Promise<Watch> {
+    return this.#withStateLock(() => this.#addUnlocked(request))
+  }
+
+  async #addUnlocked(request: { name?: string; query?: string; filter?: string; since?: string; rows?: number; replace?: boolean }): Promise<Watch> {
     if (typeof request.query !== 'string' || request.query.trim() === '') throw new LitError('INVALID_INPUT', 'query is required')
     if (request.filter !== undefined && typeof request.filter !== 'string') throw new LitError('INVALID_INPUT', 'filter must be a string when present')
     if (request.since !== undefined && typeof request.since !== 'string') throw new LitError('INVALID_INPUT', 'since must be a YYYY-MM-DD string')
@@ -128,16 +142,24 @@ export class LitWatchRuntime {
     if (existing !== undefined && request.replace !== true) throw new LitError('WATCH_EXISTS', `watch "${name}" already exists; pass replace: true`)
     if (existing === undefined && watches.length >= this.config.maxWatches) throw new LitError('LIMIT', `at most ${this.config.maxWatches} watches are allowed`)
     const at = this.iso()
+    const query = request.query.trim()
+    const filter = request.filter?.trim() === '' ? undefined : request.filter?.trim()
+    const fieldsChanged = existing !== undefined && (
+      existing.query !== query
+      || (existing.filter ?? undefined) !== filter
+      || existing.since !== since
+      || existing.rows !== rows
+    )
     const watch: Watch = {
       name,
-      query: request.query.trim(),
-      ...(request.filter === undefined || request.filter.trim() === '' ? {} : { filter: request.filter.trim() }),
+      query,
+      ...(filter === undefined ? {} : { filter }),
       ...(since === undefined ? {} : { since }),
       ...(rows === undefined ? {} : { rows }),
       createdAt: existing?.createdAt ?? at,
       updatedAt: at,
-      ...(existing?.lastRunAt === undefined ? {} : { lastRunAt: existing.lastRunAt }),
-      ...(existing?.lastNewCount === undefined ? {} : { lastNewCount: existing.lastNewCount }),
+      ...(existing?.lastRunAt === undefined || fieldsChanged ? {} : { lastRunAt: existing.lastRunAt }),
+      ...(existing?.lastNewCount === undefined || fieldsChanged ? {} : { lastNewCount: existing.lastNewCount }),
     }
     const next = [...watches.filter(item => item.name !== name), watch]
     await mkdir(this.config.root, { recursive: true })
@@ -150,7 +172,9 @@ export class LitWatchRuntime {
     if (fresh || this.config.cacheTtlMs <= 0) return undefined
     try {
       const parsed = JSON.parse(await readFile(path.join(this.paths.cache, `${key}.json`), 'utf8')) as { at: number; body: string }
-      if (this.#now().getTime() - parsed.at > this.config.cacheTtlMs) return undefined
+      if (typeof parsed.at !== 'number' || !Number.isFinite(parsed.at) || typeof parsed.body !== 'string') return undefined
+      const age = this.#now().getTime() - parsed.at
+      if (age < 0 || age > this.config.cacheTtlMs) return undefined
       return parsed.body
     } catch {
       return undefined
@@ -174,6 +198,10 @@ export class LitWatchRuntime {
    * @returns the runs.
    */
   async run(request: { name?: string; fresh?: boolean } = {}): Promise<{ runs: WatchRun[]; warnings: string[] }> {
+    return this.#withStateLock(() => this.#runUnlocked(request))
+  }
+
+  async #runUnlocked(request: { name?: string; fresh?: boolean } = {}): Promise<{ runs: WatchRun[]; warnings: string[] }> {
     const watches = await this.watches()
     if (watches.length === 0) throw new LitError('INVALID_INPUT', 'no watches are defined; add one with lit_watch_add')
     const selected = request.name === undefined ? watches : watches.filter(watch => watch.name === request.name)
@@ -234,6 +262,7 @@ export class LitWatchRuntime {
 
   /** Last N runs from history. */
   async history(limit = 20): Promise<WatchRun[]> {
+    if (limit <= 0) return []
     try {
       const text = await readFile(this.paths.runs, 'utf8')
       return text

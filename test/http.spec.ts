@@ -90,6 +90,30 @@ describe('response handling', () => {
     await expect(client(fetchImpl).get(URL_OK)).rejects.toMatchObject({ code: 'http_error' })
   })
 
+  it('releases an unread response body before a retry, redirect or HTTP error', async () => {
+    let cancelled = 0
+    let calls = 0
+    const unread = (status: number, location?: string): Response => new Response(
+      new ReadableStream({
+        start(controller) { controller.enqueue(new TextEncoder().encode('x')) },
+        cancel() { cancelled += 1 },
+      }),
+      { status, ...(location === undefined ? {} : { headers: { location } }) },
+    )
+    const fetchImpl: FetchLike = async () => {
+      calls += 1
+      if (calls === 1) return unread(503)
+      if (calls === 2) return unread(302, 'https://api.crossref.org/works?page=2')
+      return new Response('ok', { status: 200 })
+    }
+    const response = await client(fetchImpl, { retries: 1 }).get(URL_OK)
+    expect(response.body).toBe('ok')
+    expect(cancelled).toBe(2)
+    const failing: FetchLike = async () => unread(500)
+    await expect(client(failing).get(URL_OK)).rejects.toMatchObject({ code: 'http_error' })
+    expect(cancelled).toBe(3)
+  })
+
   it('retries 429 once and returns the successful response', async () => {
     let calls = 0
     const sleeps: number[] = []
@@ -146,6 +170,23 @@ describe('response handling', () => {
     await throttled.get(URL_OK)
     await throttled.get(URL_OK)
     expect(sleeps).toEqual([150])
+  })
+
+  it('serializes concurrent requests to the same host', async () => {
+    let now = 1_000
+    const starts: number[] = []
+    const fetchImpl: FetchLike = async () => {
+      starts.push(now)
+      return new Response('{}', { status: 200 })
+    }
+    const throttled = client(fetchImpl, {
+      minIntervalMs: 150,
+      now: () => now,
+      sleep: async ms => { now += ms },
+    })
+    await Promise.all([throttled.get(URL_OK), throttled.get(URL_OK)])
+    expect(starts).toHaveLength(2)
+    expect(starts[1]! - starts[0]!).toBeGreaterThanOrEqual(150)
   })
 
   it('sends the configured user agent and Accept header', async () => {

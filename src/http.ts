@@ -78,6 +78,15 @@ function isRedirect(status: number): boolean {
   return status === 301 || status === 302 || status === 303 || status === 307 || status === 308
 }
 
+/** Release a response body that will not be consumed before retrying/redirecting. */
+async function discardBody(response: Response): Promise<void> {
+  try {
+    await response.body?.cancel()
+  } catch {
+    // A body that is already closed/locked needs no release.
+  }
+}
+
 /**
  * Create the bounded client.
  * @param options - bounds and injection points.
@@ -89,14 +98,20 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
   const now = options.now ?? Date.now
   const allowed = options.allowedHosts ?? ALLOWED_HOSTS
   const lastCall = new Map<string, number>()
+  const hostQueues = new Map<string, Promise<void>>()
 
-  const throttle = async (host: string): Promise<void> => {
-    const previous = lastCall.get(host)
-    if (previous !== undefined) {
-      const wait = previous + options.minIntervalMs - now()
-      if (wait > 0) await sleep(wait)
-    }
-    lastCall.set(host, now())
+  const throttle = (host: string): Promise<void> => {
+    const previous = hostQueues.get(host) ?? Promise.resolve()
+    const current = previous.catch(() => undefined).then(async () => {
+      const previousCall = lastCall.get(host)
+      if (previousCall !== undefined) {
+        const wait = previousCall + options.minIntervalMs - now()
+        if (wait > 0) await sleep(wait)
+      }
+      lastCall.set(host, now())
+    })
+    hostQueues.set(host, current)
+    return current
   }
 
   const request = async (url: string, accept: string | undefined): Promise<Response> => {
@@ -116,6 +131,7 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
       }
       if ((response.status === 429 || response.status === 503) && attempt < options.retries) {
         attempt += 1
+        await discardBody(response)
         const retryAfter = Number(response.headers.get('retry-after') ?? '')
         await sleep(Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter * 1000, 5000) : 500 * attempt)
         continue
@@ -127,6 +143,7 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
   /** Reject non-2xx responses and map body-read aborts to typed errors. */
   const readBody = async (response: Response, url: string): Promise<string> => {
     if (response.status < 200 || response.status >= 300) {
+      await discardBody(response)
       throw new WatchNetworkError('http_error', `HTTP ${response.status} from ${url}`)
     }
     try {
@@ -145,6 +162,7 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
         await throttle(new URL(current).hostname.toLowerCase())
         const response = await request(current, requestOptions.accept)
         if (isRedirect(response.status)) {
+          await discardBody(response)
           const location = response.headers.get('location')
           if (location === null || location === '') throw new WatchNetworkError('network_error', `redirect without a Location header from ${current}`)
           current = assertAllowed(new URL(location, current).toString(), allowed).toString()

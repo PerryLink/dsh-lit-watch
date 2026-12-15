@@ -4,6 +4,7 @@
  */
 
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -106,6 +107,40 @@ describe('runtime', () => {
     const replaced = await rt.add({ name: 'w', query: 'q2', replace: true })
     expect(replaced.query).toBe('q2')
     await expect(rt.run({ name: 'nope' })).rejects.toMatchObject({ code: 'WATCH_UNKNOWN' })
+  })
+
+  it('serializes concurrent add/run state updates', async () => {
+    const rt = runtime(fakeClient([body(['10.5555/a'])]).client)
+    await Promise.all([
+      rt.add({ name: 'one', query: 'q1' }),
+      rt.add({ name: 'two', query: 'q2' }),
+    ])
+    expect((await rt.watches()).map(watch => watch.name).sort()).toEqual(['one', 'two'])
+    expect(await rt.history(0)).toEqual([])
+  })
+
+  it('resets the window when a replaced watch changes its query', async () => {
+    const rt = runtime(fakeClient([body(['10.5555/a'])]).client)
+    await rt.add({ name: 'w', query: 'q' })
+    await rt.run({ name: 'w' })
+    expect((await rt.watches())[0]?.lastRunAt).toBeDefined()
+    const replaced = await rt.add({ name: 'w', query: 'q2', replace: true })
+    expect(replaced.lastRunAt).toBeUndefined()
+  })
+
+  it('treats a cache entry with invalid metadata as a miss', async () => {
+    const fake = fakeClient([body(['10.5555/a']), body(['10.5555/a'])])
+    const rt = new LitWatchRuntime({
+      config: resolveConfig({ root, cacheTtlMs: 60_000 }),
+      client: fake.client,
+      now: () => AT,
+    })
+    await rt.add({ name: 'w', query: 'q', since: '2026-01-01' })
+    await rt.run({ name: 'w' })
+    const key = createHash('sha256').update(fake.urls[0]!).digest('hex')
+    await writeFile(path.join(root, 'cache', `${key}.json`), JSON.stringify({ at: 'bad', body: '{}' }), 'utf8')
+    await rt.run({ name: 'w' })
+    expect(fake.urls).toHaveLength(2)
   })
 
   it('renders a digest and history', async () => {

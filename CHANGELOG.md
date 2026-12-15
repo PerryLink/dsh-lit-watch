@@ -2,9 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.13] - 2026-12-15
+
 ### Fixed
 
-- Docs: the five READMEs now carry the current-version line. It read `当前版本 0.1.9` in the English README and was missing from the Chinese, Spanish, Portuguese and Hindi ones; all five now state `0.1.11`, matching `package.json`, and the Chinese line lives only in `README-zh.md`.
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies aligned to the 0.3 line.
+- Docs: all five READMEs now carry the current-version line (`0.1.13`, matching `package.json`); earlier editions had stale or missing version lines, and the Chinese line lives only in `README-zh.md`.
 
 ## [0.1.12] - 2026-12-13
 
