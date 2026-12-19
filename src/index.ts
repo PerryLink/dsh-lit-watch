@@ -36,6 +36,16 @@ export type { LitErrorCode, LitRuntimeOptions } from './runtime.ts'
 export { makeLitAddTool } from './tools/lit-add.ts'
 export { makeLitRunTool } from './tools/lit-run.ts'
 export { makeLitReportTool } from './tools/lit-report.ts'
+export {
+  DEFAULT_OPENALEX_DAILY_BUDGET_USD,
+  DEFAULT_WATCH_MAX_AGE_DAYS,
+  checkLitWatchFreshness,
+  evaluateOpenAlexWatchRateLimit,
+} from './v2-watch-freshness.ts'
+export type {
+  OpenAlexWatchRateLimitDecision,
+  OpenAlexWatchRateLimitInput,
+} from './v2-watch-freshness.ts'
 
 /**
  * Mount the three tools.
