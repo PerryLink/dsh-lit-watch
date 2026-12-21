@@ -1,6 +1,6 @@
 {
   "name": "dsh-lit-watch",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "Literature watch for DeepSeek Harness: save named Crossref queries with time windows, run bounded checks against a seen-DOI store so repeated runs return only new items, and render Markdown/SARIF digests. Reports new DOIs in a window, not relevance or quality.",
   "author": "PerryLink contributors",
   "repository": {
