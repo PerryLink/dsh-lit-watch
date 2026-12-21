@@ -3,7 +3,7 @@
 # Every key below is a Config field (Schemastery schema); invalid values fail the
 # profile load loudly. Only Crossref is contacted, over HTTPS.
 - insert:
-    - id: dsh-lit-watch
+    - id: perrylink-lit-watch
       name: dsh-lit-watch
       config:
         enabled: true
