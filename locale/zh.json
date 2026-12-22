@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "文献监测",
-    "description": "这次检索相比上次新增了什么——而且只报新增。保存带时间窗口的 Crossref 检索；用已见 DOI 库保证重复运行只返回真正新增的条目。"
+    "description": "面向 DeepSeek Harness 的 Crossref 文献增量监测工具：保存带时间窗口的命名检索，基于本地已见 DOI 库精确去重以仅返回新增发表条目，并导出 Markdown 与 SARIF 2.1.0 简报。",
+    "detail": "提供 lit_watch_add、lit_watch_run 与 lit_watch_report 三个工具，支持滑动重叠窗口、精确 URL 缓存与失败隔离。"
   }
 }

@@ -21,6 +21,10 @@
 
 ---
 
+<!-- automd:npm-downloads -->
+> npm कुल डाउनलोड: **3,109** (2026-11-08 से 2026-12-21, [आधिकारिक API](https://api.npmjs.org/downloads/point/2026-11-08:2026-12-21/dsh-lit-watch); npm आधिकारिक गणना, CI/मिरर/बॉट सहित)
+<!-- /automd:npm-downloads -->
+
 ## यह क्या करता है
 
 - **`lit_watch_add`** — एक नामित watch सहेजता है: एक Crossref `query.bibliographic` स्ट्रिंग, वैकल्पिक अतिरिक्त फ़िल्टर (`type:journal-article`), एक निश्चित `since` तिथि और पंक्तियों की संख्या।
@@ -90,15 +94,7 @@ dsh --profile <name> --dump-config | grep dsh-lit-watch
 
 ## कॉन्फ़िगरेशन
 
-| कुंजी | डिफ़ॉल्ट | अर्थ |
-|---|---|---|
-| `enabled` | `true` | `false` कुछ भी माउंट नहीं करता |
-| `root` | `.lit-watch` | watches, seen स्टोर, रन इतिहास, कैश |
-| `userAgent` / `mailto` | `dsh-lit-watch/0.1.0 …` / — | Crossref polite pool |
-| `timeoutMs` / `minIntervalMs` | `15000` / `150` | अनुरोध सीमाएँ |
-| `retries` / `maxRedirects` | `1` / `3` | सीमित पुनः प्रयास/रीडायरेक्ट |
-| `cacheTtlMs` | `21600000` | 6 घंटे का रिस्पॉन्स कैश (`fresh` इसे बायपास करता है) |
-| `maxResults` / `maxWatches` | `100` / `50` | पंक्ति सीमा और watch सीमा |
+कैश TTL, polite-pool `mailto`, दर सीमाएँ, रीडायरेक्ट सीमाएँ, watch सीमाएँ और त्रुटि कोड [docs/configuration.md](docs/configuration.md) में दस्तावेज़ित हैं।
 
 ## सुरक्षा सीमाएँ
 

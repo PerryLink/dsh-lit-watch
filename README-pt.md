@@ -21,6 +21,10 @@ Versão atual `0.1.17`.
 
 ---
 
+<!-- automd:npm-downloads -->
+> Downloads acumulados no npm: **3,109** (2026-11-08 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-11-08:2026-12-21/dsh-lit-watch); contagem bruta do npm incl. CI/espelhos/bots)
+<!-- /automd:npm-downloads -->
+
 ## O que ele faz
 
 - **`lit_watch_add`** — salva um watch nomeado: uma string `query.bibliographic` do Crossref, filtros extras opcionais (`type:journal-article`), uma data `since` fixa e um número de linhas.
@@ -90,15 +94,7 @@ dsh --profile <name> --dump-config | grep dsh-lit-watch
 
 ## Configuração
 
-| Chave | Valor padrão | Significado |
-|---|---|---|
-| `enabled` | `true` | `false` não monta nada |
-| `root` | `.lit-watch` | watches, armazenamento de vistos, histórico de execuções, cache |
-| `userAgent` / `mailto` | `dsh-lit-watch/0.1.0 …` / — | grupo "polite" do Crossref |
-| `timeoutMs` / `minIntervalMs` | `15000` / `150` | limites da requisição |
-| `retries` / `maxRedirects` | `1` / `3` | novas tentativas/redirecionamentos limitados |
-| `cacheTtlMs` | `21600000` | cache de respostas de 6 h (`fresh` a ignora) |
-| `maxResults` / `maxWatches` | `100` / `50` | teto de linhas e teto de watches |
+O TTL do cache, o `mailto` do grupo “polite”, os limites de taxa, os limites de redirecionamento, os limites de watches e os códigos de erro estão documentados em [docs/configuration.md](docs/configuration.md).
 
 ## Limites de segurança
 

@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Literature Watch",
-    "description": "What is new in this search since last time — and only that."
+    "description": "Incremental Crossref literature monitoring for DeepSeek Harness: save named queries with sliding time windows, diff against a local seen-DOI store to return only newly published items, and export Markdown and SARIF 2.1.0 digests.",
+    "detail": "Provides lit_watch_add, lit_watch_run, and lit_watch_report with 1-day overlap windows, exact-URL caching, and per-watch failure isolation."
   }
 }
