@@ -6,7 +6,7 @@
 
 # dsh-lit-watch
 
-वर्तमान संस्करण `0.1.16`।
+वर्तमान संस्करण `0.1.17`।
 
 **इस खोज में पिछली बार से नया क्या है — और केवल वही।**
 
@@ -78,15 +78,15 @@
 |---|---|
 | DeepSeek Harness | `dsh-v0.3.0-rc.4` (2026-12-18 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
 | Node | `^22.19.0 \|\| >=24.9.0` (`24.22.1` पर परीक्षित), केवल ESM |
-| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
+| Peers | `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | रनटाइम निर्भरताएँ | **शून्य** |
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-core dsh-lit-watch
+dsh plugin --profile <name> add dsh-research-core dsh-lit-watch
 dsh --profile <name> --dump-config | grep dsh-lit-watch
 ```
 
-> **परिवार-व्यापी peer नोट:** `@perrylink/dsh-research-core` को पूरे रिसर्च परिवार में एक ही, एकरूप इंस्टॉल अनुबंध के लिए peer के रूप में घोषित किया गया है, भले ही यह पैकेज रनटाइम पर उसे इम्पोर्ट नहीं करता।
+> **परिवार-व्यापी peer नोट:** `dsh-research-core` को पूरे रिसर्च परिवार में एक ही, एकरूप इंस्टॉल अनुबंध के लिए peer के रूप में घोषित किया गया है, भले ही यह पैकेज रनटाइम पर उसे इम्पोर्ट नहीं करता।
 
 ## कॉन्फ़िगरेशन
 

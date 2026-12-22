@@ -6,7 +6,7 @@
 
 # dsh-lit-watch
 
-Current version `0.1.16`.
+Current version `0.1.17`.
 
 **What is new in this search since last time — and only that.**
 
@@ -78,15 +78,15 @@ Per-watch run errors (inside `runs[].error`): `blocked_host` · `invalid_url` ·
 |---|---|
 | DeepSeek Harness | `dsh-v0.3.0-rc.4` (verified 2026-12-18); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer package ranges are in `package.json`. |
 | Node | `^22.19.0 \|\| >=24.9.0` (tested `24.22.1`), ESM only |
-| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
+| Peers | `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | Runtime dependencies | **zero** |
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-core dsh-lit-watch
+dsh plugin --profile <name> add dsh-research-core dsh-lit-watch
 dsh --profile <name> --dump-config | grep dsh-lit-watch
 ```
 
-> **Family-wide peer note:** `@perrylink/dsh-research-core` is declared as a peer for a single, uniform install contract across the research family, even though this package does not import it at runtime.
+> **Family-wide peer note:** `dsh-research-core` is declared as a peer for a single, uniform install contract across the research family, even though this package does not import it at runtime.
 
 ## Configuration
 
