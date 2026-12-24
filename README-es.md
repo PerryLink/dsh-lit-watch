@@ -6,7 +6,7 @@
 
 # dsh-lit-watch
 
-Versión actual `0.1.18`.
+Versión actual `0.1.19`.
 
 **Qué hay de nuevo en esta búsqueda desde la última vez — y solo eso.**
 
@@ -80,7 +80,7 @@ Errores de ejecución por watch (dentro de `runs[].error`): `blocked_host` · `i
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.4` (verificado 2026-12-18); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; los rangos de peers DSH están en `package.json`. |
+| DeepSeek Harness | `dsh-v0.4.0-alpha.1` (verificado 2026-12-18); `engines.dsh`: `>=0.4.0-alpha.1 <0.5.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0`; los rangos de peers DSH están en `package.json`. |
 | Node | `^22.19.0 \|\| >=24.9.0` (probado `24.22.1`), solo ESM |
 | Peers | `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | Dependencias en tiempo de ejecución | **cero** |
