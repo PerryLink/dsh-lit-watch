@@ -88,6 +88,8 @@
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-lit-watch
 dsh --profile <name> --dump-config | grep dsh-lit-watch
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-lit-watch
 ```
 
 > **परिवार-व्यापी peer नोट:** `dsh-research-core` को पूरे रिसर्च परिवार में एक ही, एकरूप इंस्टॉल अनुबंध के लिए peer के रूप में घोषित किया गया है, भले ही यह पैकेज रनटाइम पर उसे इम्पोर्ट नहीं करता।

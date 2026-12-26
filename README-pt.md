@@ -88,6 +88,8 @@ Erros de execução por watch (dentro de `runs[].error`): `blocked_host` · `inv
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-lit-watch
 dsh --profile <name> --dump-config | grep dsh-lit-watch
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-lit-watch
 ```
 
 > **Nota sobre os peers da família:** `dsh-research-core` é declarado como peer para um contrato de instalação único e uniforme em toda a família de pesquisa, embora este pacote não o importe em tempo de execução.
