@@ -11,6 +11,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import { Config, resolveConfig, type Config as ConfigShape } from './config.ts'
+import { ALLOWED_HOSTS, createHttpClient } from './http.ts'
 import { LitWatchRuntime } from './runtime.ts'
 import { makeLitAddTool } from './tools/lit-add.ts'
 import { makeLitReportTool } from './tools/lit-report.ts'
@@ -59,7 +60,26 @@ export function apply(ctx: Context, config: ConfigShape): void {
     logger.info('disabled: enabled is false — no tools are mounted')
     return
   }
-  const runtime = new LitWatchRuntime({ config: resolved })
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  const client = fiberSignal
+    ? createHttpClient({
+        timeoutMs: resolved.timeoutMs,
+        minIntervalMs: resolved.minIntervalMs,
+        retries: resolved.retries,
+        maxRedirects: resolved.maxRedirects,
+        userAgent: resolved.userAgent,
+        allowedHosts: ALLOWED_HOSTS,
+        fetchImpl: (input, init) => {
+          const signal = init?.signal
+            ? (typeof AbortSignal !== 'undefined' && typeof AbortSignal.any === 'function'
+                ? AbortSignal.any([init.signal, fiberSignal])
+                : fiberSignal)
+            : fiberSignal
+          return globalThis.fetch(input, { ...init, signal })
+        },
+      })
+    : undefined
+  const runtime = new LitWatchRuntime({ config: resolved, ...(client === undefined ? {} : { client }) })
   ctx.effect(() => ctx.tools.register(makeLitAddTool(runtime)), 'lit-watch: lit_watch_add tool')
   ctx.effect(() => ctx.tools.register(makeLitRunTool(runtime)), 'lit-watch: lit_watch_run tool')
   ctx.effect(() => ctx.tools.register(makeLitReportTool(runtime)), 'lit-watch: lit_watch_report tool')
