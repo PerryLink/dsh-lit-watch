@@ -162,8 +162,8 @@ export class LitWatchRuntime {
       ...(existing?.lastNewCount === undefined || fieldsChanged ? {} : { lastNewCount: existing.lastNewCount }),
     }
     const next = [...watches.filter(item => item.name !== name), watch]
-    await mkdir(this.config.root, { recursive: true })
-    await writeFile(this.paths.watches, `${JSON.stringify(next, null, 2)}\n`, 'utf8')
+    await mkdir(this.config.root, { recursive: true, mode: 0o700 })
+    await writeFile(this.paths.watches, `${JSON.stringify(next, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
     return watch
   }
 
@@ -185,8 +185,8 @@ export class LitWatchRuntime {
   async #cachePut(key: string, body: string): Promise<void> {
     if (this.config.cacheTtlMs <= 0) return
     try {
-      await mkdir(this.paths.cache, { recursive: true })
-      await writeFile(path.join(this.paths.cache, `${key}.json`), JSON.stringify({ at: this.#now().getTime(), body }), 'utf8')
+      await mkdir(this.paths.cache, { recursive: true, mode: 0o700 })
+      await writeFile(path.join(this.paths.cache, `${key}.json`), JSON.stringify({ at: this.#now().getTime(), body }), { encoding: 'utf8', mode: 0o600 })
     } catch {
       // A cache failure is a miss.
     }
@@ -253,10 +253,10 @@ export class LitWatchRuntime {
         warnings.push(`${watch.name}: ${run.error.code} — the watch was not advanced`)
       }
     }
-    await mkdir(this.config.root, { recursive: true })
-    await writeFile(this.paths.watches, `${JSON.stringify(watches, null, 2)}\n`, 'utf8')
-    await writeFile(this.paths.seen, `${JSON.stringify(seen, null, 2)}\n`, 'utf8')
-    for (const run of runs) await appendFile(this.paths.runs, `${JSON.stringify(run)}\n`, 'utf8')
+    await mkdir(this.config.root, { recursive: true, mode: 0o700 })
+    await writeFile(this.paths.watches, `${JSON.stringify(watches, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
+    await writeFile(this.paths.seen, `${JSON.stringify(seen, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
+    for (const run of runs) await appendFile(this.paths.runs, `${JSON.stringify(run)}\n`, { encoding: 'utf8', mode: 0o600 })
     return { runs, warnings }
   }
 

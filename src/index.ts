@@ -60,7 +60,9 @@ export function apply(ctx: Context, config: ConfigShape): void {
     logger.info('disabled: enabled is false — no tools are mounted')
     return
   }
-  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  const fiberSignal = fiber?.signal
+  if (fiber?.isDisposed || fiberSignal?.aborted) return
   const client = fiberSignal
     ? createHttpClient({
         timeoutMs: resolved.timeoutMs,
@@ -69,13 +71,28 @@ export function apply(ctx: Context, config: ConfigShape): void {
         maxRedirects: resolved.maxRedirects,
         userAgent: resolved.userAgent,
         allowedHosts: ALLOWED_HOSTS,
-        fetchImpl: (input, init) => {
-          const signal = init?.signal
-            ? (typeof AbortSignal !== 'undefined' && typeof AbortSignal.any === 'function'
-                ? AbortSignal.any([init.signal, fiberSignal])
-                : fiberSignal)
-            : fiberSignal
-          return globalThis.fetch(input, { ...init, signal })
+        fetchImpl: async (input, init) => {
+          const reqSignal = init?.signal
+          if (!reqSignal || reqSignal === fiberSignal) {
+            return globalThis.fetch(input, { ...init, signal: fiberSignal })
+          }
+          if (reqSignal.aborted) {
+            return globalThis.fetch(input, { ...init, signal: reqSignal })
+          }
+          if (fiberSignal.aborted) {
+            return globalThis.fetch(input, { ...init, signal: fiberSignal })
+          }
+          const controller = new AbortController()
+          const onReq = () => controller.abort(reqSignal.reason)
+          const onFiber = () => controller.abort(fiberSignal.reason)
+          reqSignal.addEventListener('abort', onReq, { once: true })
+          fiberSignal.addEventListener('abort', onFiber, { once: true })
+          try {
+            return await globalThis.fetch(input, { ...init, signal: controller.signal })
+          } finally {
+            reqSignal.removeEventListener('abort', onReq)
+            fiberSignal.removeEventListener('abort', onFiber)
+          }
         },
       })
     : undefined

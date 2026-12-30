@@ -4,9 +4,7 @@
 
 **Incremental Crossref literature monitoring for DeepSeek Harness: save named queries with sliding time windows, diff against a local seen-DOI store, and export Markdown/SARIF 2.1.0 digests.**
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
-
-[简体中文](README-zh.md)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)]()
 
 ![dsh-lit-watch real tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-lit-watch-tool-card-2026-12-13.png)
 
@@ -15,9 +13,9 @@
 <!-- /automd:npm-downloads -->
 
 
-### 装完后第一句试试
+### Try This First
 
-> 使用 dsh-lit-watch 对当前工作区执行一次快速检查并输出结构化摘要。
+> Add a named Crossref watch with `lit_watch_add`, run incremental diff with `lit_watch_run`, and render a Markdown/SARIF digest with `lit_watch_report`.
 
 ## Overview
 
@@ -68,8 +66,8 @@ Cache TTL, polite-pool `mailto`, rate limits, redirect bounds, watch limits, and
 ## Compatibility
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1` · Node.js `>=24.9.0 <25 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
-<!-- automd:compat -->
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (`0.4.1-alpha.1` PTC default mode compatible) · Node.js `^24.22.3 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
+<!-- /automd:compat -->
 
 ## Extensions & Advanced Usage
 
@@ -102,3 +100,4 @@ Licensed under the [Apache-2.0 License](LICENSE). Community plugin, not affiliat
 ### 从 DSH Desktop 市场安装
 
 所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+<!-- /automd:footer -->

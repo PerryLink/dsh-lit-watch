@@ -72,6 +72,7 @@ export function makeLitReportTool(runtime: LitWatchRuntime) {
         return [{ type: 'text', text: result.markdown }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(args: unknown) {
       const request = args as { runs?: unknown }
       try {
