@@ -1,66 +1,87 @@
 # dsh-lit-watch
 
-[![npm version](https://img.shields.io/npm/v/dsh-lit-watch?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-lit-watch)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-lit-watch?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-lit-watch?ref=badge)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+**Incremental Crossref literature monitoring for DeepSeek Harness: save named queries with sliding time windows, diff against a local seen-DOI store, and export Markdown/SARIF 2.1.0 digests.**
 
-**Literature watch for DeepSeek Harness: save named Crossref bibliographic queries with sliding time windows, diff results against a local seen-DOI store so repeated runs return only newly published items, and render Markdown and SARIF 2.1.0 digests.**
+![dsh-lit-watch real tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-lit-watch-tool-card-2026-12-13.png)
 
-<!-- automd:compat -->
-> Compatibility: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · License `Apache-2.0`
-<!-- /automd:compat -->
+### Try This First
 
-> Community plugin maintained by PerryLink (not affiliated with DeepSeek).
+> Add a named Crossref watch with `lit_watch_add`, run incremental diff with `lit_watch_run`, and render a Markdown/SARIF digest with `lit_watch_report`.
+
+## Overview
+
+`dsh-lit-watch` tracks what is newly published in a saved Crossref bibliographic search since your last run — and returns only those new items. It persists named watches, a local seen-DOI store, and exact-URL run history under `.lit-watch`, then renders concise Markdown digests and SARIF 2.1.0 notes.
 
 ## Quick Start
 
-1. Install in your DSH profile:
+Install into your DeepSeek Harness profile:
 
 ```bash
-dsh plugin --profile <name> add dsh-lit-watch
+dsh plugin --profile <name> add dsh-research-core dsh-lit-watch
 ```
 
-2. Verify the plugin is mounted:
+Save a watch with `lit_watch_add`, run one or all watches via `lit_watch_run`, and render the latest incremental digest with `lit_watch_report`.
 
-```bash
-# macOS / Linux
-dsh --profile <name> --dump-config | grep -A4 'perrylink-lit-watch'
-# Windows PowerShell
-dsh --profile <name> --dump-config | Select-String 'perrylink-lit-watch' -Context 0,4
-```
+## Core Capabilities
 
-3. Uninstall anytime:
+- **Named Crossref Watches (`lit_watch_add`)**: Stores a Crossref `query.bibliographic` string, optional filter (such as `type:journal-article`), starting `since` date, and row cap.
+- **Sliding-Window Incremental Diff (`lit_watch_run`)**: Queries `api.crossref.org/works`, filters out DOIs already recorded in `seen.json`, overlaps subsequent windows by 1 day (`last successful run date − 1 day`) to catch late-indexed works, records the exact query URL in `runs.jsonl`, and isolates per-watch network errors without advancing failed watches.
+- **Markdown & SARIF 2.1.0 Digests (`lit_watch_report`)**: Formats new items per watch into Markdown tables (DOI, title, year, venue) alongside SARIF 2.1.0 notes.
 
-```bash
-dsh plugin --profile <name> remove dsh-lit-watch
-```
+## How It Works
 
-### Try this first after install
+![dsh-lit-watch incremental diff and digest flow](docs/assets/dsh-lit-watch-flow-v5-light.svg)
 
-> Use dsh-lit-watch to run a quick dry-run check on my current workspace and summarize the results.
+1. `lit_watch_add` saves watch definitions in `<root>/watches.json`.
+2. `lit_watch_run` constructs the exact Crossref URL, checks the 6-hour SHA-256 response cache (unless `fresh: true`), diffs returned DOIs against `<root>/seen.json`, and appends run metadata to `<root>/runs.jsonl`.
+3. `lit_watch_report` turns the latest runs (default last 50 from history) into a Markdown digest and SARIF 2.1.0 report.
 
-### Install from DSH Desktop Marketplace
+## Commands, Tools & UI
 
-Browse all PerryLink plugins inside DSH Desktop: **Marketplace -> Sources -> Add Source -> paste** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **-> Select**. Installation still goes through npm identity verification and your confirmation.
+| Tool | Purpose |
+| --- | --- |
+| `lit_watch_add` | Saves or replaces a named Crossref bibliographic watch with optional filter and `since` date |
+| `lit_watch_run` | Executes saved watches, diffs against `seen.json`, updates sliding windows, and logs exact URLs |
+| `lit_watch_report` | Renders a Markdown digest and SARIF 2.1.0 notes from recent watch runs |
 
-## Capabilities
+## Configuration
 
-- **Declared Capabilities**: `tools:register`
-- **DSH 0.4.0-rc.1 Ready**: Uses Cordis 4.x lifecycle management, cancellation propagation, and strict schema validation.
+Cache TTL, polite-pool `mailto`, rate limits, redirect bounds, watch limits, and error codes are documented in [docs/configuration.md](docs/configuration.md).
 
-## Permissions & Security Boundary
+## Security Boundaries, Permissions & Known Limitations
 
-- **Declared Capabilities**: `tools:register`
-- **Local-First Execution**: Runs inside your local DeepSeek Harness runtime with zero telemetry sent to PerryLink.
-- **Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `>=24.9.0 <25 || >=26.13.1`.
+- **HTTPS-only exact-host allowlist**: Connects exclusively to `api.crossref.org`, re-validates every manual redirect hop, forbids credentials in URLs or custom ports, and sends only the query string.
+- **Local JSON state (not REP records)**: State is stored locally in `watches.json`, `seen.json`, and `runs.jsonl` under `root`; `dsh-research-core` is declared as a family-wide peer contract only.
+- **Crossref-only & caller-driven**: Tracks Crossref bibliographic metadata only (no full text, abstracts, citation counts, or push webhooks); a new DOI in a window is not a relevance or quality verdict.
+
+## Compatibility
+
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (`0.4.1-alpha.1` PTC default mode compatible) · Node.js `^24.22.3 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
+
+## Extensions & Advanced Usage
+
+- **Scheduled digests**: Pair `lit_watch_run` and `lit_watch_report` with your host's recurring schedule to receive weekly or daily digests of newly indexed papers.
+
+## FAQ
+
+**What happens if Crossref times out during `lit_watch_run`?**
+The error is reported per watch inside `runs[].error` and that watch's `lastRunAt` is left untouched, so the next run covers the missed interval automatically.
+
+**Why does each subsequent run subtract 1 day from `lastRunAt`?**
+The 1-day overlap ensures late-indexed publications are not skipped, while `seen.json` removes any overlap duplicates.
+
+## Ecosystem & Interoperability
+
+`dsh-lit-watch` complements `dsh-lit-harvest`, `dsh-cite-verify`, and `dsh-retraction-watch` in the PerryLink research plugin suite. See the full plugin family in [docs/family.md](docs/family.md).
 
 ## Development & License
 
 ```bash
 pnpm install
 pnpm test
+pnpm build
 ```
 
-Released under the Apache-2.0 License.
+Licensed under the [Apache-2.0 License](LICENSE). Community plugin, not affiliated with DeepSeek.
